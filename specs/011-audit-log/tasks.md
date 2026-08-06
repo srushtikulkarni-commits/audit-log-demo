@@ -3,16 +3,16 @@
 > Reference: [spec.md](./spec.md)
 > These tasks describe the planned implementation work. Nothing in this feature has been implemented yet.
 
-1. **Define the `AuditLogEntry` JPA entity and schema**
+1. ~~**Define the `AuditLogEntry` JPA entity and schema**~~ — **Done**
    Create the `AuditLogEntry` entity (id, entityType, entityId, action, actor, timestamp, previousState, newState) and the corresponding database table, per the data model in the spec.
 
-2. **Create `AuditLogRepository`**
+2. ~~**Create `AuditLogRepository`**~~ — **Done**
    Add a Spring Data JPA repository for `AuditLogEntry` supporting filtered, paginated queries by entity type, entity id, actor, action, and timestamp range.
 
-3. **Define the `AuditAction` enum and actor resolution strategy**
+3. ~~**Define the `AuditAction` enum and actor resolution strategy**~~ — **Done**
    Add the `CREATE` / `UPDATE` / `DELETE` action enum, and implement a mechanism to resolve the current actor (authenticated user or a defined system actor identifier) for use when writing audit entries.
 
-4. **Implement `AuditLogService` for writing audit entries**
+4. ~~**Implement `AuditLogService` for writing audit entries**~~ — **Done**
    Build a service responsible for constructing and persisting `AuditLogEntry` records, including serialization of previous/new entity state, and resilient (best-effort) write behavior that does not fail the originating business transaction.
 
 5. **Hook audit capture into entity lifecycle events**
